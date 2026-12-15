@@ -369,6 +369,7 @@ from gateway.platforms.whatsapp_common import WhatsAppBehaviorMixin, apply_web_v
 from gateway.whatsapp_identity import normalize_whatsapp_mention_jid, to_whatsapp_jid
 from gateway.platforms.base import (
     BasePlatformAdapter, SendResult, SUPPORTED_DOCUMENT_TYPES, cache_image_from_url, cache_audio_from_url,
+    resolve_channel_prompt,
 )
 from gateway.platforms.helpers import cancel_task, chat_ordered_work, spoken_mention_clips, voice_mention_gate_enabled
 from gateway.platforms.helpers import bypasses_chat_order
@@ -1588,6 +1589,7 @@ class WhatsAppAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
                 reply_to_author_id=(self._normalize_whatsapp_id(data.get("quotedParticipant")) or None) if quoted else None,
                 reply_to_is_own_message=self._message_is_reply_to_bot(data) if quoted else False,
                 reply_expected=True if clips else None,  # a spoken wake word addressed the bot
+                channel_prompt=resolve_channel_prompt(self.config.extra, str(data.get("chatId") or "")),
             )
         except Exception as e:
             print(f"[{self.name}] Error building event: {e}")

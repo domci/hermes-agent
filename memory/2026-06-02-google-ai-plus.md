@@ -1,0 +1,1 @@
+Vendor: Google AI Plus (Google One) | Receipt: SOP.3339-4178-7323-08622..2 | Date: 02.06.2026 | Amount: 7,99 € | Drive: Belege_2026/Google/Google_Play_Receipt_02.06.2026_SOP.3339-4178-7323-08622.txt | Drive file: 1XkJswRxAy2vdetc_DrlRoASifRsDU6bB | EÜR row: 243 | Email archived
