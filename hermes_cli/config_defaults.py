@@ -1379,7 +1379,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "presets": {
             "default": {
                 "reference_models": [
-                    {"provider": "openai-codex", "model": "gpt-6.1-sol"},
+                    {"provider": "openai-codex", "model": "gpt-6.2-sol"},
                     {"provider": "openrouter", "model": "deepseek/deepseek-v4-pro"},
                 ],
                 "aggregator": {"provider": "openrouter", "model": "anthropic/claude-opus-4.8"},

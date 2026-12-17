@@ -787,7 +787,7 @@ describe('useModelControls', () => {
 
   it("withdraws the old route's wire stamp when a tile switches model", async () => {
     let tileState: Record<string, unknown> = {
-      model: 'gpt-6.1-sol',
+      model: 'gpt-6.2-sol',
       provider: 'openai-codex',
       reasoningEffortWire: 'max'
     }
@@ -832,7 +832,7 @@ describe('useModelControls', () => {
   })
 
   it("leaves a tile's slice alone when a failed pick rolls back onto what session.info already restored", async () => {
-    const running = { model: 'gpt-6.1-sol', provider: 'openai-codex', reasoningEffortWire: 'max' }
+    const running = { model: 'gpt-6.2-sol', provider: 'openai-codex', reasoningEffortWire: 'max' }
     $activeSessionId.set('runtime-a')
     SessionStates.$sessionStates.set({ 'runtime-b': running } as never)
     const published = sliceBackedTileDelegate()

@@ -122,8 +122,8 @@ def test_ultrafast_is_offered_on_the_codex_plan_only_when_its_catalog_lists_it(m
     monkeypatch.setattr(codex_service_tiers, "_catalogs", {})
 
     def get(url, **kwargs):
-        tiers = {"A": {"gpt-6-astra": ["priority", "ultrafast"], "gpt-6.1-sol": ["priority"]},
-                 "B": {"gpt-6-astra": ["priority", "ultrafast"], "gpt-6.1-sol": ["priority", "ultrafast"]}}
+        tiers = {"A": {"gpt-6-astra": ["priority", "ultrafast"], "gpt-6.2-sol": ["priority"]},
+                 "B": {"gpt-6-astra": ["priority", "ultrafast"], "gpt-6.2-sol": ["priority", "ultrafast"]}}
         account = kwargs["headers"]["ChatGPT-Account-ID"]
         return SimpleNamespace(status_code=200, json=lambda: {"models": [
             {"slug": slug, "context_window": 272000, "service_tiers": [{"id": t} for t in ids]}
@@ -132,9 +132,9 @@ def test_ultrafast_is_offered_on_the_codex_plan_only_when_its_catalog_lists_it(m
     monkeypatch.setattr(mm.model_metadata_http, "get", get)
     codex = {"provider": "openai-codex", "base_url": BASE}
     assert ultrafast_offered("gpt-6-astra", **codex, access_token=token("A"))
-    assert not ultrafast_offered("gpt-6.1-sol-900k", **codex, access_token=token("A"))  # plan lacks Sol Ultrafast
-    assert ultrafast_offered("gpt-6.1-sol-900k", **codex, access_token=token("B"))
+    assert not ultrafast_offered("gpt-6.2-sol-900k", **codex, access_token=token("A"))  # plan lacks Sol Ultrafast
+    assert ultrafast_offered("gpt-6.2-sol-900k", **codex, access_token=token("B"))
     # The API key route is not plan-gated; an unreadable catalog never refuses.
-    assert ultrafast_offered("gpt-6.1-sol", provider="openai-api", base_url="https://api.openai.com/v1")
+    assert ultrafast_offered("gpt-6.2-sol", provider="openai-api", base_url="https://api.openai.com/v1")
     monkeypatch.setattr(mm.model_metadata_http, "get", lambda url, **kw: SimpleNamespace(status_code=503, json=dict))
-    assert ultrafast_offered("gpt-6.1-sol", **codex, access_token=token("C"))
+    assert ultrafast_offered("gpt-6.2-sol", **codex, access_token=token("C"))

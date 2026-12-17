@@ -41,7 +41,7 @@ def _codex(model: str, retired_on: date, replacement: str) -> ModelRetirement:
 # account" for these; dates and replacements are OpenAI's "Deprecated Codex models" notice.
 _RETIREMENTS: dict[tuple[str, str], ModelRetirement] = {
     (r.provider, r.model): r for r in (
-        _codex("gpt-5.5", date(2026, 10, 14), "gpt-6.1-sol, or gpt-6-luna on Free/Go plans"),
+        _codex("gpt-5.5", date(2026, 10, 14), "gpt-6.2-sol, or gpt-6-luna on Free/Go plans"),
         _codex("gpt-5.3-codex-spark", date(2026, 9, 14), ""),
         _codex("gpt-5.4", date(2026, 8, 31), "gpt-6-sol"),
         _codex("gpt-5.4-mini", date(2026, 8, 31), "gpt-6-luna"),

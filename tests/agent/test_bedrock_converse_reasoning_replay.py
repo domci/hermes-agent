@@ -131,7 +131,7 @@ def test_converse_reasoning_survives_a_reload_from_state_db(model, expect):
     assert reasoning == [expect]
 
 
-GPT = "global.openai.gpt-6.1-sol"
+GPT = "global.openai.gpt-6.2-sol"
 OPUS = "global.anthropic.claude-opus-5-5"
 
 

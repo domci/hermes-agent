@@ -19,8 +19,8 @@ async def test_service_tier_choices_follow_profile_model_provider_and_endpoint_t
 ):
     monkeypatch.chdir(tmp_path)
     home = get_hermes_home()
-    supported = {'provider': 'openai', 'default': 'gpt-6.1-sol', 'base_url': 'https://api.openai.com/v1'}
-    unsupported = {'provider': 'custom', 'default': 'gpt-6.1-sol', 'base_url': 'http://127.0.0.1:12345/v1'}
+    supported = {'provider': 'openai', 'default': 'gpt-6.2-sol', 'base_url': 'https://api.openai.com/v1'}
+    unsupported = {'provider': 'custom', 'default': 'gpt-6.2-sol', 'base_url': 'http://127.0.0.1:12345/v1'}
     before, after = (supported, unsupported) if initially_supported else (unsupported, supported)
     store, runner, authority, owner = _owner(home, monkeypatch, {'model': before})
     try:
@@ -55,8 +55,8 @@ async def test_service_tier_choices_follow_profile_model_provider_and_endpoint_t
 async def test_followed_account_eligibility_does_not_use_the_retained_agents_key(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     home = get_hermes_home()
-    before = {'provider': 'custom', 'default': 'gpt-6.1-sol', 'base_url': 'http://127.0.0.1:12345/v1'}
-    after = {'provider': 'openai-codex', 'default': 'gpt-6.1-sol',
+    before = {'provider': 'custom', 'default': 'gpt-6.2-sol', 'base_url': 'http://127.0.0.1:12345/v1'}
+    after = {'provider': 'openai-codex', 'default': 'gpt-6.2-sol',
              'base_url': 'https://chatgpt.com/backend-api/codex', 'api_key': 'next-route-key'}
     observed = []
 

@@ -333,7 +333,7 @@ describe('ModelPill speed-tier gating', () => {
       <ModelPill
         disabled={false}
         model={modelState({
-          model: 'openai/gpt-6.1-sol',
+          model: 'openai/gpt-6.2-sol',
           provider: 'openai-codex',
           supportsFast: true,
           supportsUltrafast: true

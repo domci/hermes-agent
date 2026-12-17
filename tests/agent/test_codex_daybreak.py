@@ -16,7 +16,7 @@ CATALOG = {
     "A": [  # Daybreak Blue account
         {"slug": "gpt-6-sol", "context_window": 272000,
          "available_access_programs": {"cyber": ["standard", "daybreak_blue"]}},
-        {"slug": "gpt-6.1-sol", "context_window": 272000,
+        {"slug": "gpt-6.2-sol", "context_window": 272000,
          "available_access_programs": {"cyber": ["standard"]}},
         {"slug": "gpt-6-luna", "context_window": 272000},  # field absent: unknown
     ],
@@ -70,7 +70,7 @@ def test_enabled_on_a_listed_model_sends_daybreak_blue(catalog):
 
 @pytest.mark.parametrize("change", [
     {"daybreak": False},  # switch off (the default)
-    {"model": "gpt-6.1-sol"},  # model lists only standard
+    {"model": "gpt-6.2-sol"},  # model lists only standard
     {"model": "gpt-6-luna"},  # catalog silent: unknown is never Daybreak
     {"api_key": token("B")},  # same model, account without the program
     {"provider": "openai-api", "base_url": "https://api.openai.com/v1"},  # not the subscription route
@@ -83,7 +83,7 @@ def test_daybreak_is_never_sent_without_an_explicit_catalog_listing(catalog, cha
 def test_checked_per_request_so_a_model_switch_drops_it(catalog):
     a = agent()
     assert "access_programs" in wire(a)["extra_body"]
-    a.model = "gpt-6.1-sol"
+    a.model = "gpt-6.2-sol"
     assert "access_programs" not in (wire(a).get("extra_body") or {})
     a.model = "gpt-6-sol"
     assert "access_programs" in wire(a)["extra_body"]
@@ -101,7 +101,7 @@ def test_unreachable_catalog_hides_and_never_sends(monkeypatch):
 def test_offered_only_where_the_account_lists_it(catalog):
     codex = {"provider": "openai-codex", "base_url": BASE}
     assert tiers.daybreak_offered("gpt-6-sol", **codex, access_token=token("A"))
-    assert not tiers.daybreak_offered("gpt-6.1-sol", **codex, access_token=token("A"))
+    assert not tiers.daybreak_offered("gpt-6.2-sol", **codex, access_token=token("A"))
     assert not tiers.daybreak_offered("gpt-6-sol", **codex, access_token=token("B"))
     assert not tiers.daybreak_offered("gpt-6-sol", provider="openai-api", base_url="https://api.openai.com/v1",
                                       access_token=token("A"))
@@ -200,12 +200,12 @@ def test_model_menu_capability_marks_only_listed_subscription_models(catalog, mo
     monkeypatch.setattr(auth_codex, "resolve_codex_runtime_credentials", lambda **kw: {"api_key": token("A")})
 
     def caps(metadata_config=None):
-        rows = [{"slug": "openai-codex", "models": ["gpt-6-sol", "gpt-6.1-sol", "gpt-6-luna"]},
+        rows = [{"slug": "openai-codex", "models": ["gpt-6-sol", "gpt-6.2-sol", "gpt-6-luna"]},
                 {"slug": "openrouter", "models": ["openai/gpt-6-sol"]}]
         _apply_capabilities(rows, metadata_config=metadata_config)
         return {m: c.get("daybreak", False) for row in rows for m, c in row["capabilities"].items()}
 
-    assert caps() == {"gpt-6-sol": True, "gpt-6.1-sol": False, "gpt-6-luna": False, "openai/gpt-6-sol": False}
+    assert caps() == {"gpt-6-sol": True, "gpt-6.2-sol": False, "gpt-6-luna": False, "openai/gpt-6-sol": False}
     # The opt-in codex app-server runtime never sends the Responses field, so it never offers the switch.
     assert not any(caps({"model": {"openai_runtime": "codex_app_server"}}).values())
 

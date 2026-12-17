@@ -157,7 +157,7 @@ def test_manual_native_compaction_preserves_plaintext_and_replays_checkpoint():
 
     # Different model switch: checkpoint is skipped, but ALL earlier user asks remain intact!
     other_model_kwargs = ResponsesApiTransport().build_kwargs(
-        model="gpt-6.1-sol",
+        model="gpt-6.2-sol",
         messages=[
             {"role": "system", "content": "System prompt"},
             *compacted,

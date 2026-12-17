@@ -7,7 +7,7 @@ https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-s
 """
 
 BEDROCK_ULTRAFAST_ROUTES = {
-    "openai.gpt-6.1-sol": frozenset({"https://bedrock-mantle.us-east-1.api.aws/openai/v1"}),
+    "openai.gpt-6.2-sol": frozenset({"https://bedrock-mantle.us-east-1.api.aws/openai/v1"}),
 }
 
 

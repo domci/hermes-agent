@@ -726,7 +726,7 @@ class TestMappingGuard:
 
     @pytest.mark.parametrize("start, literal", [
         ({"model": {"default": "glm-5.3-flash", "provider": "zai"}},
-         '{"provider": "openai-codex", "default": "gpt-6.1-sol"}'),
+         '{"provider": "openai-codex", "default": "gpt-6.2-sol"}'),
         ({}, "[a, b]"),
         ({"model": "gpt-4o"}, "[a, b]"),
     ])

@@ -151,7 +151,7 @@ class TestCatalogFamilyFallThrough:
     def test_the_bedrock_table_still_wins_over_the_catalog(self):
         """GPT-6.1 Sol: card 1M, direct-API catalog 1,050,000. The hosted (smaller) value stays."""
         from agent.bedrock_adapter import get_bedrock_context_length
-        assert get_bedrock_context_length("us.openai.gpt-6.1-sol", probe=False) == 1_000_000
+        assert get_bedrock_context_length("us.openai.gpt-6.2-sol", probe=False) == 1_000_000
 
     @pytest.mark.parametrize("model_id", [
         "meta.llama3-8b-instruct-v1:0",  # card 8K; the "llama" family entry would claim 131,072

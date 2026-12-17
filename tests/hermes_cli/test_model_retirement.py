@@ -65,11 +65,11 @@ def test_migration_moves_a_saved_retired_moa_codex_advisor_only():
 
     presets = yaml.safe_load(config_path.read_text(encoding="utf-8"))["moa"]["presets"]
     assert presets["default"]["reference_models"] == [
-        {"provider": "openai-codex", "model": "gpt-6.1-sol", "enabled": False}, old[1]]
+        {"provider": "openai-codex", "model": "gpt-6.2-sol", "enabled": False}, old[1]]
     # The loader also accepts a single mapping and a JSON string; both are rewritten too.
-    assert presets["mine"]["reference_models"] == [{"provider": "chatgpt", "model": "gpt-6.1-sol"}]
-    assert presets["hand"]["reference_models"] == [{"provider": "openai-codex", "model": "gpt-6.1-sol"}]
-    assert model_retirement("openai-codex", "gpt-6.1-sol") is None
+    assert presets["mine"]["reference_models"] == [{"provider": "chatgpt", "model": "gpt-6.2-sol"}]
+    assert presets["hand"]["reference_models"] == [{"provider": "openai-codex", "model": "gpt-6.2-sol"}]
+    assert model_retirement("openai-codex", "gpt-6.2-sol") is None
 
 
 def test_migration_moves_the_flat_moa_advisor_the_runtime_resolves():
@@ -91,4 +91,4 @@ def test_migration_moves_the_flat_moa_advisor_the_runtime_resolves():
 
     resolved = resolve_moa_preset(load_config()["moa"])["reference_models"]
     assert [(s["provider"], s["model"]) for s in resolved] == [
-        ("openai-codex", "gpt-6.1-sol"), ("openrouter", "openai/gpt-5.5")]
+        ("openai-codex", "gpt-6.2-sol"), ("openrouter", "openai/gpt-5.5")]

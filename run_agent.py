@@ -644,7 +644,7 @@ class AIAgent(
             "on chatgpt.com/backend-api/codex (no stream events, no error). "
             "This is a known backend-side pattern that has affected ChatGPT "
             "Plus accounts intermittently. "
-            "gpt-5.5 is also retired from Codex with ChatGPT sign-in: switch to `gpt-6.1-sol` "
+            "gpt-5.5 is also retired from Codex with ChatGPT sign-in: switch to `gpt-6.2-sol` "
             "(`gpt-6-luna` on Free/Go plans) with `hermes model`, "
             "or to a different model/provider in your fallback chain. "
             "See hermes-agent#21444 for symptom history."

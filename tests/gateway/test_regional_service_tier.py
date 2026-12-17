@@ -35,7 +35,7 @@ async def test_configured_tier_reaches_regional_sdk_request(
     home = get_hermes_home()
     (home / ".env").write_text("OPENAI_API_KEY=test-key\n")
     (home / "config.yaml").write_text(json.dumps({
-        "model": {"default": "gpt-6.1-sol", "provider": "openai-api",
+        "model": {"default": "gpt-6.2-sol", "provider": "openai-api",
                   "base_url": f"https://{host}/v1"},
         "agent": {"service_tier": tier, "fast_auto_seconds": window, "max_turns": 2},
         "display": {"tool_progress": "off"},
@@ -50,7 +50,7 @@ async def test_configured_tier_reaches_regional_sdk_request(
         body = json.loads(request.content)
         requests.append(body)
         response = {"id": "resp_test", "object": "response", "status": "completed",
-                    "model": "gpt-6.1-sol", "output": [{"id": "msg_test", "type": "message",
+                    "model": "gpt-6.2-sol", "output": [{"id": "msg_test", "type": "message",
                     "role": "assistant", "status": "completed",
                     "content": [{"type": "output_text", "text": "Regional request recorded.", "annotations": []}]}],
                     "usage": {"input_tokens": 10, "output_tokens": 4, "total_tokens": 14}}
@@ -74,7 +74,7 @@ async def test_configured_tier_reaches_regional_sdk_request(
                                      source=source, session_id="tier-test", session_key="agent:main:telegram:dm:tier-test")
     assert result["final_response"] == "Regional request recorded.", result
     assert len(requests) == 1, requests
-    assert requests[0]["model"] == "gpt-6.1-sol"
+    assert requests[0]["model"] == "gpt-6.2-sol"
     record_property("sdk_request", json.dumps({"url": f"https://{host}/v1/responses", "body": requests[0]}))
     assert requests[0].get("service_tier") == expected
     if expected is None:

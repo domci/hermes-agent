@@ -423,10 +423,10 @@ describe('the Daybreak switch', () => {
       {
         name: 'OpenAI Codex',
         slug: 'openai-codex',
-        models: ['gpt-6-sol', 'gpt-6.1-sol'],
+        models: ['gpt-6-sol', 'gpt-6.2-sol'],
         capabilities: {
           'gpt-6-sol': { fast: true, reasoning: false, daybreak: true },
-          'gpt-6.1-sol': { fast: true, reasoning: false }
+          'gpt-6.2-sol': { fast: true, reasoning: false }
         }
       }
     ]

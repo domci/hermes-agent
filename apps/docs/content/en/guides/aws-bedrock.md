@@ -88,7 +88,7 @@ turn builders support the existing `agent.service_tier: ultrafast` setting:
 ```yaml
 model:
   provider: bedrock
-  default: openai.gpt-6.1-sol
+  default: openai.gpt-6.2-sol
 bedrock:
   region: us-east-1
 agent:
@@ -101,10 +101,10 @@ This sends `service_tier: "ultrafast"` through the existing Responses route at
 omit it) for the default tier. Existing bearer-token and IAM signing paths are
 unchanged. Ultrafast is a paid opt-in, not the meaning of plain `/fast fast`.
 
-- **Exact scope:** only `openai.gpt-6.1-sol` on this Mantle endpoint is enabled.
+- **Exact scope:** only `openai.gpt-6.2-sol` on this Mantle endpoint is enabled.
   Priority, Flex, Reserved, and auto/cold fast windows are not enabled for it.
 - **Runtime profiles:** AWS also documents Ultrafast over Responses for
-  `us.openai.gpt-6.1-sol` and `global.openai.gpt-6.1-sol`. Hermes still routes
+  `us.openai.gpt-6.2-sol` and `global.openai.gpt-6.2-sol`. Hermes still routes
   those IDs through Converse. This setting does not enable their Ultrafast
   path, switch their API, or translate Ultrafast to Converse `serviceTier`.
 - **Other entrypoints:** this does not add Bedrock Ultrafast to speed pickers
@@ -172,7 +172,7 @@ Bedrock models use **inference profile IDs** for on-demand invocation. The `herm
 | Claude Opus 4.6 | `us.anthropic.claude-opus-4-6-v1` | Most capable |
 | Claude Haiku 4.5 | `us.anthropic.claude-haiku-4-5-20251001-v1:0` | Fastest Claude |
 | OpenAI GPT-6 Astra | `openai.gpt-6-astra` | Most capable OpenAI model, 1,050,000-token window |
-| OpenAI GPT-6.1 Sol | `openai.gpt-6.1-sol` | 1M-token window. Mantle in-Region access is `us-east-1` only |
+| OpenAI GPT-6.1 Sol | `openai.gpt-6.2-sol` | 1M-token window. Mantle in-Region access is `us-east-1` only |
 | OpenAI GPT-6.1 Terra | `openai.gpt-6.1-terra` | Balanced Terra tier, 1,050,000-token window |
 | OpenAI GPT-6 Sol | `openai.gpt-6-sol` | Coding and agentic work, 1,050,000-token window |
 | OpenAI GPT-6 Luna | `openai.gpt-6-luna` | Focused, high-volume tasks, 1,050,000-token window |

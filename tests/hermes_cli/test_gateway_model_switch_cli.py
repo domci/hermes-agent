@@ -129,7 +129,7 @@ def test_first_turn_init_runs_on_the_switched_route(gateway, monkeypatch):
     picked = ModelSwitchResult(success=True, new_model="deepseek-flash", target_provider="deepseek",
                                api_key="dk", base_url="https://api.deepseek.com/v1",
                                api_mode="chat_completions")
-    assert HermesCLI._stage_and_swap_model(cli, picked, "gpt-6.1-sol") is False
+    assert HermesCLI._stage_and_swap_model(cli, picked, "gpt-6.2-sol") is False
     assert seen == {"model": "deepseek-flash", "provider": "deepseek",
                     "requested": "deepseek", "base_url": "https://api.deepseek.com/v1"}
     assert (cli.model, cli.provider, cli.requested_provider, cli.base_url) == (

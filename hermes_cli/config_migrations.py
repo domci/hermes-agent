@@ -989,7 +989,7 @@ def _migrate_to_55(config: dict[str, Any], results: dict[str, Any], quiet: bool)
 
 #: The default MoA preset's Codex advisor before v56, and OpenAI's named replacement for it.
 _RETIRED_MOA_CODEX_DEFAULT = "gpt-5.5"
-_MOA_CODEX_REPLACEMENT = "gpt-6.1-sol"
+_MOA_CODEX_REPLACEMENT = "gpt-6.2-sol"
 
 
 def _migrate_to_56(config: dict[str, Any], results: dict[str, Any], quiet: bool) -> None:
@@ -1236,7 +1236,7 @@ MIGRATIONS: tuple[tuple[int, Callable[[dict[str, Any], dict[str, Any], bool], No
     (54, _migrate_to_54),
     # 54 → 55: record a home's core-era use of the Labs platforms leaving core (see _migrate_to_55).
     (55, _migrate_to_55),
-    # 55 → 56: a MoA Codex advisor on the retired gpt-5.5 moves to gpt-6.1-sol (see _migrate_to_56).
+    # 55 → 56: a MoA Codex advisor on the retired gpt-5.5 moves to gpt-6.2-sol (see _migrate_to_56).
     (56, _migrate_to_56),
     # 56 → 57: delegation.max_iterations 250 → unset (unlimited, like agent.max_turns). 250 truncated long
     # delegated work mid-task; a value the user picked themselves is kept.

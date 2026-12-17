@@ -1094,7 +1094,7 @@ class TestOpenAIBedrockClassifier:
         assert is_openai_bedrock_model(model_id) is True
 
     @pytest.mark.parametrize("model_id", [
-        "openai.gpt-6-astra", "openai.gpt-6-sol", "openai.gpt-6-luna", "openai.gpt-6.1-sol",
+        "openai.gpt-6-astra", "openai.gpt-6-sol", "openai.gpt-6-luna", "openai.gpt-6.2-sol",
     ])
     def test_gpt6_generation_is_allowlisted(self, model_id):
         from agent.bedrock_adapter import is_openai_bedrock_model
@@ -1102,7 +1102,7 @@ class TestOpenAIBedrockClassifier:
 
     @pytest.mark.parametrize("model_id", [
         "openai.gpt-oss-120b", "us.openai.gpt-oss-120b-1:0", "anthropic.claude-opus-5",
-        "us.anthropic.claude-opus-5", "openai.gpt-99", "bogus.openai.gpt-6.1-sol", "", None,
+        "us.anthropic.claude-opus-5", "openai.gpt-99", "bogus.openai.gpt-6.2-sol", "", None,
     ])
     def test_non_allowlisted_ids_stay_off_the_openai_route(self, model_id):
         from agent.bedrock_adapter import is_openai_bedrock_model
@@ -1148,15 +1148,15 @@ class TestBedrockContextLength:
     def test_gpt61_sol_profile_gets_the_card_window(self):
         # model-card-openai-gpt-6-1-sol: "Context window: 1M tokens" (272K is the pricing tier).
         from agent.bedrock_adapter import get_bedrock_context_length
-        assert get_bedrock_context_length("us.openai.gpt-6.1-sol", probe=False) == 1_000_000
+        assert get_bedrock_context_length("us.openai.gpt-6.2-sol", probe=False) == 1_000_000
 
     def test_gpt61_sol_profile_compression_trigger_honours_the_configured_cap(self):
-        """Field report: a 400K-capped session on us.openai.gpt-6.1-sol compressed at 96,000
+        """Field report: a 400K-capped session on us.openai.gpt-6.2-sol compressed at 96,000
         (128K fallback x the small-window 75% floor). Through the real resolver and compressor,
         with the live probe unavailable, the trigger is the operator's cap."""
         from agent.context_compressor import ContextCompressor
         compressor = ContextCompressor(
-            model="us.openai.gpt-6.1-sol", provider="bedrock", threshold_percent=0.5,
+            model="us.openai.gpt-6.2-sol", provider="bedrock", threshold_percent=0.5,
             base_url="https://bedrock-runtime.us-east-1.amazonaws.com", api_key="aws-sdk",
             threshold_tokens_cap=400_000, quiet_mode=True,
         )

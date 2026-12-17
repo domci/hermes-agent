@@ -32,7 +32,7 @@ def _build(model, base_url=_OPENAI, history_model=None, **params):
 
 @pytest.mark.parametrize("model, base_url, codex, expected", [
     ("gpt-5.5", _OPENAI, False, "all_turns"),
-    ("gpt-6.1-sol", _OPENAI, False, "all_turns"),
+    ("gpt-6.2-sol", _OPENAI, False, "all_turns"),
     ("o4-mini", _OPENAI, False, None),
     ("gpt-5-mini", _OPENAI, False, None),
     ("gpt-5-nano", _OPENAI, False, None),

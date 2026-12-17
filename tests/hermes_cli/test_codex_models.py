@@ -123,7 +123,7 @@ def test_picker_synthesizes_900k_for_the_current_codex_lineup():
     leaving one out capped it at its advertised 272K/500K with no opt-in."""
     from hermes_cli.codex_models import _finalize_codex_models
 
-    lineup = ["gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6.1-terra"]
+    lineup = ["gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra"]
     out = _finalize_codex_models(lineup)
 
     for base in lineup:

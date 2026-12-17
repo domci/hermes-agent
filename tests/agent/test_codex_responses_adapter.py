@@ -1204,7 +1204,7 @@ def test_preflight_accepts_developer_role_and_omitted_instructions():
 
     with pytest.raises(ValueError, match="missing required field\\(s\\): instructions"):
         _preflight_codex_api_kwargs({
-            "model": "gpt-6.1-sol",
+            "model": "gpt-6.2-sol",
             "input": [{"role": "user", "content": "Hi"}],
             "store": False,
         })

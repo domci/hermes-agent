@@ -16,7 +16,7 @@ from agent.usage_pricing import (
 from hermes_cli.models import model_supports_ultrafast, resolve_fast_mode_overrides
 
 ASTRA_SPELLINGS = ("gpt-6-astra", "openai/gpt-6-astra", "gpt-6-astra-900k", "openai/gpt-6-astra-900k")
-SOL_SPELLINGS = ("gpt-6.1-sol", "openai/gpt-6.1-sol", "gpt-6.1-sol-900k", "openai/gpt-6.1-sol-900k")
+SOL_SPELLINGS = ("gpt-6.2-sol", "openai/gpt-6.2-sol", "gpt-6.2-sol-900k", "openai/gpt-6.2-sol-900k")
 GPT62_SPELLINGS = ("gpt-6.2-sol", "openai/gpt-6.2-sol", "gpt-6.2-astra", "openai/gpt-6.2-astra")
 
 
@@ -45,7 +45,7 @@ def test_ultrafast_is_requested_only_for_ultrafast_models_on_first_party_routes(
             "service_tier": "ultrafast"}
     # A Priority-capable model without Ultrafast gets nothing, never a silent swap to another paid tier.
     assert resolve_fast_mode_overrides("gpt-6-sol", provider=provider, base_url=base_url) == {"service_tier": "priority"}
-    for model in ("gpt-6-sol", "gpt-6.1-sol-pro", "gpt-6.1-sol-mini", "gpt-6.1-sol-codex", "gpt-6.1-sol-preview"):
+    for model in ("gpt-6-sol", "gpt-6.2-sol-pro", "gpt-6.2-sol-mini", "gpt-6.2-sol-codex", "gpt-6.2-sol-preview"):
         assert not model_supports_ultrafast(model), model
         assert resolve_fast_mode_overrides(model, provider=provider, base_url=base_url, tier="ultrafast") is None
     # Proxies never see the tier, even under a first-party provider name.
@@ -62,7 +62,7 @@ def test_desktop_surfaces_carry_the_exact_tier_ultrafast_is_never_plain_fast():
 
     rows = [{"slug": "openai-codex", "models": ["gpt-6-astra-900k", *SOL_SPELLINGS[::2], *GPT62_SPELLINGS[::2], "gpt-6-sol",
                                                 "gpt-daybreak-blue-latest-900k"]},
-            {"slug": "openrouter", "models": ["openai/gpt-6-astra", "openai/gpt-6.1-sol"]}]
+            {"slug": "openrouter", "models": ["openai/gpt-6-astra", "openai/gpt-6.2-sol"]}]
     _apply_capabilities(rows)
     caps = {m: c for row in rows for m, c in row["capabilities"].items()}
     assert caps["gpt-6-astra-900k"]["fast"] and caps["gpt-6-astra-900k"].get("ultrafast")
@@ -71,7 +71,7 @@ def test_desktop_surfaces_carry_the_exact_tier_ultrafast_is_never_plain_fast():
     assert caps["gpt-6-sol"]["fast"] and not caps["gpt-6-sol"].get("ultrafast")
     assert caps["gpt-daybreak-blue-latest-900k"]["fast"] and not caps["gpt-daybreak-blue-latest-900k"].get("ultrafast")
     assert not caps["openai/gpt-6-astra"]["fast"] and not caps["openai/gpt-6-astra"].get("ultrafast")  # proxy route
-    assert not caps["openai/gpt-6.1-sol"]["fast"] and not caps["openai/gpt-6.1-sol"].get("ultrafast")
+    assert not caps["openai/gpt-6.2-sol"]["fast"] and not caps["openai/gpt-6.2-sol"].get("ultrafast")
     for params, tier in (({"fast": True, "service_tier": "ultrafast"}, "ultrafast"),
                          ({"fast": True, "service_tier": "normal"}, ""), ({"fast": True}, "priority"), ({}, None)):
         assert create_overrides(params)[2] == tier, params
@@ -128,7 +128,7 @@ def test_served_ultrafast_bills_at_the_ultrafast_row_and_requested_only_does_not
     assert ultra.amount_usd == standard.amount_usd * 6  # every bucket, both context tiers
 
 
-@pytest.mark.parametrize("model", ["gpt-6-sol", "gpt-6.1-sol-pro", "gpt-6.1-sol-preview-900k"])
+@pytest.mark.parametrize("model", ["gpt-6-sol", "gpt-6.2-sol-pro", "gpt-6.2-sol-preview-900k"])
 def test_served_ultrafast_on_a_model_without_a_published_rate_is_unknown(model):
     assert estimate_usage_cost(model, _usage(1_000, "ultrafast"), provider="openai-api").status == "unknown"
 

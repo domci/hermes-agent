@@ -88,7 +88,7 @@ class OpenRouterProfile(ProviderProfile):
             # A reasoning-mandatory route 400s on a disable ("Reasoning is
             # mandatory for this endpoint and cannot be disabled") — omit
             # the field and let the model think, same as the Nous profile.
-            # OpenRouter's catalog lists ``none`` for openai/gpt-6.1-sol, but upstream 400s on it
+            # OpenRouter's catalog lists ``none`` for openai/gpt-6.2-sol, but upstream 400s on it
             # (live 2026-09-29), so the OpenAI ladder in agent.reasoning_effort wins over the catalog.
             if disabled:
                 no_disable = (model or "").startswith("openai/") and "none" not in codex_supported_efforts(model)

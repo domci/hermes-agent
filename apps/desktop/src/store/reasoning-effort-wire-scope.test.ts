@@ -27,7 +27,7 @@ describe('reasoning-effort wire scope', () => {
   it('drops the wire stamp when the model changes, so a stale arrow is not presented as confirmed', () => {
     // The old route clamped `xhigh` up for its own vocabulary; the pill read
     // "XHigh→Max" even though no route can send that pair.
-    setCurrentModel('gpt-6.1-sol')
+    setCurrentModel('gpt-6.2-sol')
     setCurrentProvider('openai-codex')
     setCurrentReasoningEffort('xhigh')
     stampWire('max')
@@ -48,7 +48,7 @@ describe('reasoning-effort wire scope', () => {
   })
 
   it('keeps the stamp across a heartbeat that mirrors the runtime model', () => {
-    setCurrentModel('gpt-6.1-sol')
+    setCurrentModel('gpt-6.2-sol')
     setCurrentProvider('openai-codex')
     setCurrentReasoningEffort('ultra')
     stampWire('max')

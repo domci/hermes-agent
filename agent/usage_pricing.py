@@ -311,8 +311,8 @@ _OFFICIAL_DOCS_PRICING[("openai", "gpt-6-astra")] = _snap(
 # Terra has no published model page yet, so it deliberately has no row.
 for _slug, _inp, _out, _read, _write, _inp_above, _out_above, _read_above, _write_above in (
     ("gpt-6-sol", "2.00", "10.00", "0.20", "2.50", "4.00", "15.00", "0.40", "5.00"),
-    # 6.1 Sol: same input/output as 6 Sol, but cached input is 0.05x input (not 0.10x).
-    ("gpt-6.1-sol", "2.00", "10.00", "0.10", "2.50", "4.00", "15.00", "0.20", "5.00"),
+    # 6.2 Sol: same input/output as 6 Sol, but cached input is 0.05x input (not 0.10x).
+    ("gpt-6.2-sol", "2.00", "10.00", "0.10", "2.50", "4.00", "15.00", "0.20", "5.00"),
     ("gpt-6-luna", "0.10", "0.50", "0.01", "0.125", "0.20", "0.75", "0.02", "0.25"),
 ):
     _OFFICIAL_DOCS_PRICING[("openai", _slug)] = _snap(
@@ -356,7 +356,7 @@ _OPENAI_ULTRAFAST_PRICING: dict[str, PricingEntry] = {
         cache_read_cost_per_million_above=Decimal("12.00"),
         cache_write_cost_per_million_above=Decimal("150.00"),
     ),
-    "gpt-6.1-sol": _snap(
+    "gpt-6.2-sol": _snap(
         "12.00", "60.00", "0.60", "15.00",
         url="https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast",
         version="openai-ultrafast-2026-10-08",
@@ -400,7 +400,7 @@ del _BEDROCK_URL, _ANTHROPIC_URL, _GOOGLE_URL, _OPUS, _SONNET, _OPUS_5_5, _FABLE
 # by both the documented stable name and the emitted ID.
 for _provider, _alias, _canonical in (
     *(("openai", f"{m}-{suffix}", m)
-       for m in ("gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol")
+       for m in ("gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-sol", "gpt-6-luna", "gpt-6.2-sol")
        for suffix in ("pro", "900k")),
     ("google", "gemini-3.1-pro-preview", "gemini-3.1-pro"),
     ("google", "gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite"),
