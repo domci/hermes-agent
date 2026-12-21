@@ -7,7 +7,8 @@ thinking off is trying to stop paying for.  The disable has to be sent:
 
     thinking: {"type": "disabled"}
 
-Reasoning-mandatory families (claude-fable, claude-mythos, claude-opus-5-5)
+Reasoning-mandatory families (claude-fable, claude-mythos, claude-opus-5-5,
+claude-opus-5-6, claude-sonnet-5-6)
 reject that with an HTTP 400, so they keep the omission — a
 silently-ignored disable is a much better failure than a dead turn.
 
@@ -61,9 +62,10 @@ class TestThinkingOffIsSentExplicitly:
 
     @pytest.mark.parametrize("model", ["anthropic/claude-fable-5", "claude-opus-5-5", "anthropic/claude-opus-5.5",
                                        "claude-mythos-5-1", "anthropic/claude-mythos-5.1",
-                                       "claude-fable-5-2"])
+                                       "claude-fable-5-2", "claude-opus-5-6", "anthropic/claude-opus-5.6",
+                                       "claude-sonnet-5-6", "anthropic/claude-sonnet-5.6"])
     def test_mandatory_thinking_models_keep_the_omission(self, model: str) -> None:
-        """Fable, Mythos and Opus 5.5 answer a disable with HTTP 400, so don't send one."""
+        """Fable, Mythos, Opus 5.5 and the 5.6 models answer a disable with HTTP 400, so don't send one."""
         kwargs = _kwargs(model, {"enabled": False})
         assert "thinking" not in kwargs
 
