@@ -6,13 +6,13 @@ from tests.gateway.test_session_create_tier_cwd import _owner
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(('model', 'provider', 'base_url', 'entitled', 'expected'), [
-    ('gpt-6.2-sol', 'openai', 'https://api.openai.com/v1', True, {'normal', 'fast', 'auto', 'cold', 'ultrafast'}),
+    ('gpt-6.1-sol', 'openai', 'https://api.openai.com/v1', True, {'normal', 'fast', 'auto', 'cold', 'ultrafast'}),
     ('gpt-5.4', 'openai', 'https://api.openai.com/v1', True, {'normal', 'fast', 'auto', 'cold'}),
-    ('gpt-6.2-sol', 'openai-codex', 'https://chatgpt.com/backend-api/codex', False,
+    ('gpt-6.1-sol', 'openai-codex', 'https://chatgpt.com/backend-api/codex', False,
      {'normal', 'fast', 'auto', 'cold'}),
-    ('gpt-6.2-sol', 'openai-codex', 'https://chatgpt.com/backend-api/codex', True,
+    ('gpt-6.1-sol', 'openai-codex', 'https://chatgpt.com/backend-api/codex', True,
      {'normal', 'fast', 'auto', 'cold', 'ultrafast'}),
-    ('gpt-6.2-sol', 'custom', 'http://127.0.0.1:12345/v1', True, set()),
+    ('gpt-6.1-sol', 'custom', 'http://127.0.0.1:12345/v1', True, set()),
 ])
 async def test_service_tier_choices_use_the_sessions_model_route_and_account(
     tmp_path, monkeypatch, model, provider, base_url, entitled, expected,
@@ -56,7 +56,7 @@ async def test_service_tier_config_publishes_route_gated_fast_on_session_info(tm
     try:
         supported = await owner.dispatch({'id': 'c1', 'method': 'session.create', 'params': {
             'request_id': 'c1', 'source': 'gui', 'cwd': str(tmp_path), 'toolsets': [],
-            'model': 'gpt-6.2-sol', 'provider': 'openai', 'base_url': 'https://api.openai.com/v1',
+            'model': 'gpt-6.1-sol', 'provider': 'openai', 'base_url': 'https://api.openai.com/v1',
         }})
         unsupported = await owner.dispatch({'id': 'c2', 'method': 'session.create', 'params': {
             'request_id': 'c2', 'source': 'gui', 'cwd': str(tmp_path), 'toolsets': [],
@@ -110,7 +110,7 @@ async def test_service_tier_config_publishes_route_gated_fast_for_cold_messaging
     monkeypatch.setattr('agent.codex_service_tiers.codex_account_offers_tier', lambda *a, **k: True)
     (tmp_path / 'config.yaml').write_text(
         'model:\n'
-        '  default: gpt-6.2-sol\n'
+        '  default: gpt-6.1-sol\n'
         '  provider: openai\n'
         '  base_url: https://api.openai.com/v1\n'
     )
@@ -183,7 +183,7 @@ async def test_idle_reasoning_edit_after_fast_reports_the_pinned_tier(tmp_path, 
     try:
         created = await owner.dispatch({'id': 'c1', 'method': 'session.create', 'params': {
             'request_id': 'c1', 'source': 'gui', 'cwd': str(tmp_path), 'toolsets': [],
-            'model': 'gpt-6.2-sol', 'provider': 'openai', 'base_url': 'https://api.openai.com/v1',
+            'model': 'gpt-6.1-sol', 'provider': 'openai', 'base_url': 'https://api.openai.com/v1',
         }})
         sid = created['result']['session_id']
         pinned = await owner.dispatch({'id': 's1', 'method': 'config.set', 'params': {

@@ -634,7 +634,7 @@ class TestCodexOAuthContextLength:
                 )
             assert ctx == advertised, f"advertised {advertised} must be trusted"
 
-    @pytest.mark.parametrize("base,advertised", [("gpt-5.6-luna", 272_000), ("gpt-6.2-sol", 500_000), ("gpt-6.2-astra", 272_000)])
+    @pytest.mark.parametrize("base,advertised", [("gpt-5.6-luna", 272_000), ("gpt-6.1-sol", 500_000), ("gpt-6.2-astra", 272_000), ("gpt-6.2-sol", 500_000)])
     @pytest.mark.parametrize("catalog_max,expected", [(872_000, 872_000), (None, 900_000), (1_050_000, 900_000)])
     def test_opted_in_variant_capped_at_live_catalog_max(self, base, advertised, catalog_max, expected):
         """An explicit ``-900k`` opt-in resolves to min(900K, catalog ``max_context_window``):
@@ -800,7 +800,7 @@ class TestCodexOAuthContextLength:
         ("gpt-5.5-900k",                  False, 272_000, "gpt-5.5"),
         # arbitrary future family descendants are not auto-eligible
         ("gpt-5.6-nova-900k",             False, 272_000, "gpt-5.6-nova"),
-        *((f"{b}-900k", True, 900_000, b) for b in ("gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.2-astra")),  # 860K accepted live
+        *((f"{b}-900k", True, 900_000, b) for b in ("gpt-6.1-sol", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra")),  # 860K accepted live
     ]
 
     @pytest.mark.parametrize("model_id,valid,expected_ctx,wire", _900K_TABLE)

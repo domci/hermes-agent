@@ -517,7 +517,7 @@ class TestAuxiliaryClientBedrockResolution:
         assert kwargs["base_url"] == "https://bedrock-mantle.us-east-2.api.aws/openai/v1"
         assert "http_client" in kwargs
 
-    @pytest.mark.parametrize("profile_id", ["us.openai.gpt-6.2-sol", "global.openai.gpt-6-astra",
+    @pytest.mark.parametrize("profile_id", ["us.openai.gpt-6.1-sol", "global.openai.gpt-6-astra",
                                             "us.openai.gpt-5.6-terra"])
     def test_bedrock_openai_profile_aux_uses_runtime_converse(self, monkeypatch, profile_id):
         """Auxiliary calls (compression) on a cross-Region OpenAI profile take the same wire as the

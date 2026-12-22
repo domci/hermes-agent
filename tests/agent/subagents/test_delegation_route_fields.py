@@ -99,7 +99,7 @@ def test_a_tier_the_route_does_not_offer_refuses_that_task_and_its_sibling_runs(
 def test_ultrafast_follows_the_codex_account_like_the_fast_command(account_offers, expected):
     """The Codex backend serves another tier to a plan without ultrafast; refuse unless the account lists it."""
     with patch("agent.codex_service_tiers.codex_account_offers_tier", return_value=account_offers):
-        result, built, _ = _spawn([{**CODEX, "model": "gpt-6.2-sol", "service_tier": "ultrafast"}])
+        result, built, _ = _spawn([{**CODEX, "model": "gpt-6.1-sol", "service_tier": "ultrafast"}])
     if expected is None:
         assert "not available" in result["error"] and built == []
     else:
@@ -116,7 +116,7 @@ def test_ultrafast_is_checked_against_the_routes_own_account():
         return access_token == "routed-account-key"
 
     with patch("agent.codex_service_tiers.codex_account_offers_tier", side_effect=offers):
-        result, built, _ = _spawn([{**CODEX, "api_key": "routed-account-key", "model": "gpt-6.2-sol",
+        result, built, _ = _spawn([{**CODEX, "api_key": "routed-account-key", "model": "gpt-6.1-sol",
                                     "service_tier": "ultrafast"}])
     assert seen == ["routed-account-key"]
     assert result == {"status": "built"} and built[0]["request_overrides"]["service_tier"] == "ultrafast"

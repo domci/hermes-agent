@@ -43,10 +43,10 @@ def test_gpt6_tiers_share_the_codex_900k_contract_with_56():
 
 
 def test_gpt61_sol_takes_astra_ladder_without_astra_gating():
-    """``none`` 400s on gpt-6.2-sol (live 2026-09-29), but it is not account-gated like Astra."""
+    """``none`` 400s on gpt-6.1-sol (live 2026-09-29), but it is not account-gated like Astra."""
     from agent.reasoning_effort import CODEX_ASTRA_EFFORTS, is_astra_model
 
-    for slug in ("gpt-6.2-sol", "openai/gpt-6.2-sol-pro", "gpt-6.2-sol-2026-09-29"):
+    for slug in ("gpt-6.1-sol", "openai/gpt-6.1-sol-pro", "gpt-6.1-sol-2026-09-29"):
         assert codex_supported_efforts(slug) == CODEX_ASTRA_EFFORTS, slug
         assert not is_astra_model(slug), slug
     assert "none" in codex_supported_efforts("gpt-6-sol")
@@ -62,7 +62,7 @@ def test_openrouter_omits_disable_the_openai_ladder_rejects(monkeypatch):
         "supported_efforts": ["max", "xhigh", "high", "medium", "low", "none"]})
     p = get_provider_profile("openrouter")
     off = {"enabled": False}
-    body, _ = p.build_api_kwargs_extras(reasoning_config=off, supports_reasoning=True, model="openai/gpt-6.2-sol")
+    body, _ = p.build_api_kwargs_extras(reasoning_config=off, supports_reasoning=True, model="openai/gpt-6.1-sol")
     assert "reasoning" not in body
     body, _ = p.build_api_kwargs_extras(reasoning_config=off, supports_reasoning=True, model="openai/gpt-6-sol")
     assert body["reasoning"] == off
@@ -72,17 +72,17 @@ def test_gpt61_sol_900k_is_opt_in_exact_and_billed_as_the_base():
     from agent.model_metadata import is_codex_context_variant
     from agent.usage_pricing import _OFFICIAL_DOCS_PRICING
 
-    ids = _finalize_codex_models(["gpt-6.2-sol"])  # what live discovery hands the picker
-    assert ids.index("gpt-6.2-sol-900k") == ids.index("gpt-6.2-sol") + 1
-    assert not {"gpt-6.2-sol", "gpt-6.2-sol-900k"} & set(_finalize_codex_models(["gpt-5.5"]))  # no entitlement, no entry
-    assert not is_codex_900k_base("gpt-6.2-sol-pro")  # exact slug: -pro is not routable on Codex
-    assert is_codex_context_variant("openai/gpt-6.2-sol-900k")
-    assert strip_codex_context_variant_suffix("gpt-6.2-sol-900k") == "gpt-6.2-sol"
+    ids = _finalize_codex_models(["gpt-6.1-sol"])  # what live discovery hands the picker
+    assert ids.index("gpt-6.1-sol-900k") == ids.index("gpt-6.1-sol") + 1
+    assert not {"gpt-6.1-sol", "gpt-6.1-sol-900k"} & set(_finalize_codex_models(["gpt-5.5"]))  # no entitlement, no entry
+    assert not is_codex_900k_base("gpt-6.1-sol-pro")  # exact slug: -pro is not routable on Codex
+    assert is_codex_context_variant("openai/gpt-6.1-sol-900k")
+    assert strip_codex_context_variant_suffix("gpt-6.1-sol-900k") == "gpt-6.1-sol"
     # The base keeps the advertised window; only the explicit variant opts into the bump.
-    assert _verified_codex_ctx_for_slug("gpt-6.2-sol") is None
-    assert 272_000 < _verified_codex_ctx_for_slug("gpt-6.2-sol-900k") < 922_000  # 1.05M context - 128K max output
-    assert _OFFICIAL_DOCS_PRICING[("openai", "gpt-6.2-sol-900k")] is _OFFICIAL_DOCS_PRICING[("openai", "gpt-6.2-sol")]
-    assert _compression_threshold_for_model("gpt-6.2-sol-900k", provider="openai-codex") is None
+    assert _verified_codex_ctx_for_slug("gpt-6.1-sol") is None
+    assert 272_000 < _verified_codex_ctx_for_slug("gpt-6.1-sol-900k") < 922_000  # 1.05M context - 128K max output
+    assert _OFFICIAL_DOCS_PRICING[("openai", "gpt-6.1-sol-900k")] is _OFFICIAL_DOCS_PRICING[("openai", "gpt-6.1-sol")]
+    assert _compression_threshold_for_model("gpt-6.1-sol-900k", provider="openai-codex") is None
 
 
 def test_gpt61_tier_mates_share_the_codex_offline_default():
@@ -90,4 +90,4 @@ def test_gpt61_tier_mates_share_the_codex_offline_default():
     so with discovery unavailable they must resolve alike, not 272K vs 500K."""
     from agent.model_metadata import _resolve_codex_oauth_context_length_with_source as resolve
 
-    assert resolve("gpt-6.2-sol") == resolve("gpt-6.1-terra") == (500_000, "fallback")
+    assert resolve("gpt-6.1-sol") == resolve("gpt-6.1-terra") == (500_000, "fallback")

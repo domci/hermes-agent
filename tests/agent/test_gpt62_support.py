@@ -161,7 +161,7 @@ def test_gpt62_plus_moves_system_prompt_to_leading_developer_item(model):
     assert wire["input"][1]["role"] == "user"
 
     baseline = transport.build_kwargs(
-        model="gpt-6.2-sol", messages=msgs, tools=[], session_id="sess-62",
+        model="gpt-6.1-sol", messages=msgs, tools=[], session_id="sess-62",
         provider="openai-codex", base_url="https://chatgpt.com/backend-api/codex",
         is_codex_backend=True,
     )
@@ -171,7 +171,7 @@ def test_gpt62_plus_moves_system_prompt_to_leading_developer_item(model):
 @pytest.mark.parametrize(
     "model,is_xai",
     [
-        ("gpt-6.1-terra", False),
+        ("gpt-6.1-sol", False),
         ("gpt-6-sol", False),
         ("gpt-6-astra", False),
         ("gpt-5.6-sol", False),
@@ -333,7 +333,7 @@ def test_codex_auxiliary_moves_system_prompt_to_developer_item_for_gpt62_plus():
 
     kw_62, _, _ = _CodexCompletionsAdapter(client, "gpt-6.2-sol")._build_responses_kwargs({"messages": msgs})
     kw_62_prefixed, _, _ = _CodexCompletionsAdapter(client, "openai/gpt-6.2-astra")._build_responses_kwargs({"messages": msgs})
-    kw_61, _, _ = _CodexCompletionsAdapter(client, "gpt-6.1-terra")._build_responses_kwargs({"messages": msgs})
+    kw_61, _, _ = _CodexCompletionsAdapter(client, "gpt-6.1-sol")._build_responses_kwargs({"messages": msgs})
 
     for kw in (kw_62, kw_62_prefixed):
         assert "instructions" not in kw

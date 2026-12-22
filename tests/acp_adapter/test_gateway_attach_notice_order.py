@@ -31,7 +31,7 @@ async def test_speed_discovery_does_not_publish_commands_before_the_attach_reply
     monkeypatch.setattr(agent, '_client', AsyncMock(return_value=owner))
     agent._conn = AsyncMock()
     agent._conn.session_update.side_effect = session_update
-    fields = await agent._session_fields('session', {'model': 'gpt-6.2-sol'}, 'session')
+    fields = await agent._session_fields('session', {'model': 'gpt-6.1-sol'}, 'session')
     reply_returned = True
     await asyncio.gather(*tuple(agent._background))
     assert any(option.id == 'service_tier' for option in fields['config_options'])
@@ -51,6 +51,6 @@ async def test_mode_changed_during_speed_discovery_is_used_by_the_attach_reply(m
     owner = AsyncMock()
     owner.rpc.side_effect = rpc
     agent._gateway = owner
-    fields = await agent._session_fields('session', {'model': 'gpt-6.2-sol'}, 'session')
+    fields = await agent._session_fields('session', {'model': 'gpt-6.1-sol'}, 'session')
     assert fields['modes'].current_mode_id == 'dont_ask'
     assert next(option for option in fields['config_options'] if option.category == 'mode').current_value == 'session'

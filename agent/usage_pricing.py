@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import logging
+import math
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, fields, replace
 from datetime import datetime, timezone, UTC
 from decimal import Decimal
@@ -15,6 +17,19 @@ logger = logging.getLogger(__name__)
 
 _ZERO = Decimal(0)
 _ONE_MILLION = Decimal(1000000)
+
+
+def positive_finite_usd(value: Any) -> Optional[float]:
+    """Return a finite positive USD float, else None (rejects NaN/Inf/negative/non-numeric)."""
+    if value is None:
+        return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return parsed if math.isfinite(parsed) and parsed > 0.0 else None
+
+
 _NOUS_DEFAULT_BASE_URL = "https://inference-api.nousresearch.com/v1"
 # Pay-per-token first-party APIs whose models.dev rate card is the vendor's own
 # list price, keyed by billing-route provider -> API domain. A model missing from
@@ -84,6 +99,10 @@ class CanonicalUsage:
     @property
     def total_tokens(self) -> int:
         return self.prompt_tokens + self.output_tokens
+
+    @property
+    def has_tokens(self) -> bool:
+        return self.total_tokens > 0 or self.reasoning_tokens > 0
 
     def __add__(self, other: CanonicalUsage) -> CanonicalUsage:
         """Sum two usage buckets. ``raw_usage`` and ``cache_write_by_ttl`` (single-response
@@ -173,6 +192,7 @@ _GOOGLE_URL = "https://ai.google.dev/pricing"
 _OPUS = ("5.00", "25.00", "0.50", "6.25")
 _SONNET = ("3.00", "15.00", "0.30", "3.75")
 _OPUS_5_5 = ("4.00", "20.00", "0.20", "5.00")
+_SONNET_5_6 = ("2.00", "10.00", "0.10", "2.50")
 _FABLE_5_2 = ("8.00", "40.00", "0.20", "10.00")
 _SNAPSHOTS: tuple[tuple[str, Optional[str], str, dict], ...] = (
     # OpenAI GPT-5.6 (Sol/Terra/Luna). Cache write = 1.25x input, cache read =
@@ -207,13 +227,14 @@ _SNAPSHOTS: tuple[tuple[str, Optional[str], str, dict], ...] = (
         "claude-opus-5": _OPUS,
         "claude-opus-5-5": _OPUS_5_5,
     }),
-    ("anthropic", _ANTHROPIC_URL, "anthropic-pricing-2026-12", {
-        "claude-opus-5-6": _OPUS_5_5,
-        ("claude-sonnet-5-6", "claude-sonnet-5-5"): ("2.00", "10.00", "0.10", "2.50"),
-    }),
     # Fable 5.2 and Mythos 5.2 share rates; cache hits are 0.025x input.
     ("anthropic", _ANTHROPIC_URL, "anthropic-pricing-2026-11", {
         ("claude-fable-5-2", "claude-mythos-5-2"): _FABLE_5_2,
+    }),
+    # Opus 5.6 and Sonnet 5.6 cache hits are 0.05x input (1h cache writes are 2x via _cache_write_buckets).
+    ("anthropic", _ANTHROPIC_URL, "anthropic-pricing-2026-12", {
+        "claude-opus-5-6": _OPUS_5_5,
+        "claude-sonnet-5-6": _SONNET_5_6,
     }),
     ("openai", "https://openai.com/api/pricing/", "openai-pricing-2026-03-16", {
         "gpt-4o": ("2.50", "10.00", "1.25"), "gpt-4o-mini": ("0.15", "0.60", "0.075"),
@@ -226,6 +247,9 @@ _SNAPSHOTS: tuple[tuple[str, Optional[str], str, dict], ...] = (
     ("deepseek", "https://api-docs.deepseek.com/quick_start/pricing", "deepseek-pricing-2026-09-10", {
         ("deepseek-flash", "deepseek-v4-flash", "deepseek-chat", "deepseek-reasoner"): ("0.15", "0.60", "0.003"),
         "deepseek-v4-pro": ("0.66", "1.98", "0.022"),
+    }),
+    ("google", "https://ai.google.dev/gemini-api/docs/pricing", "google-pricing-2026-12-18", {
+        ("gemini-helium", "gemini-4-helium"): ("1.50", "7.50", "0.075"),
     }),
     ("google", "https://ai.google.dev/gemini-api/docs/pricing", "google-pricing-2026-11-18", {
         "gemini-4-neon": ("3.00", "15.00", "0.15"),
@@ -259,10 +283,13 @@ _SNAPSHOTS: tuple[tuple[str, Optional[str], str, dict], ...] = (
     }),
     ("bedrock", _BEDROCK_URL, "anthropic-list-2026-09", {
         "anthropic.claude-opus-5": _OPUS, "anthropic.claude-opus-5-5": _OPUS_5_5,
-        "anthropic.claude-opus-5-6": _OPUS_5_5,
     }),
     ("bedrock", _BEDROCK_URL, "anthropic-list-2026-11", {
         "anthropic.claude-fable-5-2": _FABLE_5_2,
+    }),
+    ("bedrock", _BEDROCK_URL, "anthropic-list-2026-12", {
+        "anthropic.claude-opus-5-6": _OPUS_5_5,
+        "anthropic.claude-sonnet-5-6": _SONNET_5_6,
     }),
     ("bedrock", _BEDROCK_URL, "bedrock-pricing-2026-06", {"anthropic.claude-sonnet-5": _SONNET}),
     ("bedrock", _BEDROCK_URL, "bedrock-pricing-2026-04", {
@@ -316,8 +343,8 @@ _OFFICIAL_DOCS_PRICING[("openai", "gpt-6-astra")] = _snap(
 # Terra has no published model page yet, so it deliberately has no row.
 for _slug, _inp, _out, _read, _write, _inp_above, _out_above, _read_above, _write_above in (
     ("gpt-6-sol", "2.00", "10.00", "0.20", "2.50", "4.00", "15.00", "0.40", "5.00"),
-    # 6.2 Sol: same input/output as 6 Sol, but cached input is 0.05x input (not 0.10x).
-    ("gpt-6.2-sol", "2.00", "10.00", "0.10", "2.50", "4.00", "15.00", "0.20", "5.00"),
+    # 6.1 Sol: same input/output as 6 Sol, but cached input is 0.05x input (not 0.10x).
+    ("gpt-6.1-sol", "2.00", "10.00", "0.10", "2.50", "4.00", "15.00", "0.20", "5.00"),
     ("gpt-6-luna", "0.10", "0.50", "0.01", "0.125", "0.20", "0.75", "0.02", "0.25"),
 ):
     _OFFICIAL_DOCS_PRICING[("openai", _slug)] = _snap(
@@ -361,7 +388,7 @@ _OPENAI_ULTRAFAST_PRICING: dict[str, PricingEntry] = {
         cache_read_cost_per_million_above=Decimal("12.00"),
         cache_write_cost_per_million_above=Decimal("150.00"),
     ),
-    "gpt-6.2-sol": _snap(
+    "gpt-6.1-sol": _snap(
         "12.00", "60.00", "0.60", "15.00",
         url="https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast",
         version="openai-ultrafast-2026-10-08",
@@ -396,7 +423,7 @@ _ANTHROPIC_FAST_MODE_PRICING: dict[str, PricingEntry] = {
     )
     for _model in _models
 }
-del _BEDROCK_URL, _ANTHROPIC_URL, _GOOGLE_URL, _OPUS, _SONNET, _OPUS_5_5, _FABLE_5_2
+del _BEDROCK_URL, _ANTHROPIC_URL, _GOOGLE_URL, _OPUS, _SONNET, _OPUS_5_5, _SONNET_5_6, _FABLE_5_2
 
 # GPT-5.6 / GPT-6 tier "-pro" high-effort variants bill at the base tier's per-token
 # rates (more tokens per task, not a higher rate); the Hermes-side "-900k" Codex
@@ -405,7 +432,7 @@ del _BEDROCK_URL, _ANTHROPIC_URL, _GOOGLE_URL, _OPUS, _SONNET, _OPUS_5_5, _FABLE
 # by both the documented stable name and the emitted ID.
 for _provider, _alias, _canonical in (
     *(("openai", f"{m}-{suffix}", m)
-       for m in ("gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-sol", "gpt-6-luna", "gpt-6.2-sol")
+       for m in ("gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol")
        for suffix in ("pro", "900k")),
     ("google", "gemini-3.1-pro-preview", "gemini-3.1-pro"),
     ("google", "gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite"),
@@ -584,7 +611,9 @@ def _pricing_entry_from_metadata(
 ) -> Optional[PricingEntry]:
     if model_id not in metadata:
         return None
-    pricing = metadata[model_id].get("pricing") or {}
+    pricing = metadata[model_id].get("pricing")
+    if not isinstance(pricing, Mapping):  # catalogs cache ``pricing`` verbatim; a non-object is no price
+        pricing = {}
     rejected: set[str] = set()
 
     def rate(key: str, *aliases: str) -> Optional[Decimal]:

@@ -15,9 +15,10 @@ const CATALOG = {
     {
       slug: 'openai-codex',
       name: 'OpenAI Codex',
-      models: ['gpt-6-sol', 'gpt-6.2-sol', 'gpt-6.2-sol-900k', 'gpt-6.2-sol-fast'],
+      models: ['gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-sol-900k', 'gpt-6.2-sol-fast'],
       capabilities: {
         'gpt-6-sol': { fast: true, reasoning: true, daybreak: true },
+        'gpt-6.1-sol': { fast: true, reasoning: true },
         'gpt-6.2-sol': { fast: true, reasoning: true },
         'gpt-6.2-sol-900k': { fast: true, reasoning: true, context_window: 872_000 }
       }
@@ -80,7 +81,7 @@ describe('model route dialog: Daybreak', () => {
   })
 
   it('shows no Daybreak control on a model the catalog does not list', async () => {
-    mount({ name: 'sol', description: 'Sol', provider: 'openai-codex', model: 'gpt-6.2-sol' })
+    mount({ name: 'sol', description: 'Sol', provider: 'openai-codex', model: 'gpt-6.1-sol' })
 
     await screen.findByText('OpenAI Codex')
     expect(daybreakField()).toBeNull()
@@ -105,7 +106,7 @@ describe('model route dialog: Daybreak', () => {
       name: 'old',
       description: 'Sol',
       provider: 'openai-codex',
-      model: 'gpt-6.2-sol',
+      model: 'gpt-6.1-sol',
       daybreak: true
     })
 
@@ -126,9 +127,9 @@ const modelField = () => screen.getByRole('combobox', { name: 'Model' })
 // Model row; a model with that sibling gets a Context choice that stores the sibling id.
 describe('model route dialog: Context', () => {
   it('shows no Context choice for a model without a large-context sibling', async () => {
-    mount({ name: 'plain', description: 'Sol', provider: 'openai-codex', model: 'gpt-6.2-sol' })
+    mount({ name: 'plain', description: 'Sol', provider: 'openai-codex', model: 'gpt-6.1-sol' })
 
-    await waitFor(() => expect(modelField().textContent).toContain('gpt-6.2-sol'))
+    await waitFor(() => expect(modelField().textContent).toContain('gpt-6.1-sol'))
     expect(contextField()).toBeNull()
   })
 

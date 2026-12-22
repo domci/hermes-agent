@@ -26,7 +26,7 @@ from agent.bedrock_adapter import CONVERSE_ISSUER_TYPE
 from agent.error_classifier import FailoverReason, classify_api_error
 
 CLAUDE = "global.anthropic.claude-opus-5-5"
-GPT = "us.openai.gpt-6.2-sol"
+GPT = "us.openai.gpt-6.1-sol"
 BEDROCK_URL = "https://bedrock-runtime.us-east-1.amazonaws.com"
 GPT_BLOB = "R1BULXNlYWxlZC1yZWFzb25pbmctYmxvYg=="  # base64, as _persisted_reasoning_details stores it
 REJECTION = "messages.3.content.10: Invalid `data` in `redacted_thinking` block"
@@ -145,7 +145,7 @@ def test_profile_arn_resolving_to_gpt_still_drops_its_reasoning(monkeypatch, wir
     from agent.bedrock_adapter import convert_messages_to_converse
 
     monkeypatch.setitem(bedrock._inference_profile_model_cache, PROFILE_ARN,
-                        "arn:aws:bedrock:us-east-1::foundation-model/openai.gpt-6.2-sol")
+                        "arn:aws:bedrock:us-east-1::foundation-model/openai.gpt-6.1-sol")
     turn = _gpt_turn("a1", stamped=False)
     turn["reasoning_details"].append({"type": CONVERSE_ISSUER_TYPE, "model": PROFILE_ARN})
     history = [{"role": "user", "content": "q1"}, turn, {"role": "user", "content": "q2"}]

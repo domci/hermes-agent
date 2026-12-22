@@ -11,7 +11,7 @@ import pytest
 
 from hermes_cli.models import model_supports_fast_mode, resolve_fast_mode_overrides
 
-MODEL = "openai.gpt-6.2-sol"
+MODEL = "openai.gpt-6.1-sol"
 BASE = "https://bedrock-mantle.us-east-1.api.aws/openai/v1"
 
 
@@ -21,7 +21,7 @@ def test_bedrock_ultrafast_is_exact_model_route_and_tier():
             "service_tier": "ultrafast"}
     for tier in (None, "priority", "auto", "cold", "flex", "reserved", "default"):
         assert resolve_fast_mode_overrides(MODEL, provider="bedrock", base_url=BASE, tier=tier) is None
-    for model in ("gpt-6.2-sol", "openai.gpt-6.2-sol-pro", "openai.gpt-6-astra",
+    for model in ("gpt-6.1-sol", "openai.gpt-6.1-sol-pro", "openai.gpt-6-astra",
                   "us." + MODEL, "global." + MODEL, "anthropic.claude-opus-5-5", MODEL + ":0"):
         assert resolve_fast_mode_overrides(model, provider="bedrock", base_url=BASE, tier="ultrafast") is None
     for base in (None, "", BASE.replace("us-east-1", "us-west-2"),

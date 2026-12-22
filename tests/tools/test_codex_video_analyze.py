@@ -174,7 +174,7 @@ def test_video_analyze_falls_back_on_codex_rejection_and_retries_without_audio(t
 
     monkeypatch.setattr(vt, "_call_vision_llm", fake_call_vision_llm)
 
-    result = json.loads(asyncio.run(vt.video_analyze_tool(str(clip), "What color is it?", model="gpt-6.2-sol")))
+    result = json.loads(asyncio.run(vt.video_analyze_tool(str(clip), "What color is it?", model="gpt-6.1-sol")))
     assert result["success"] is True
     assert "Blue screen visible." in result["analysis"]
     # Structured note must not retain "(first 120s)" when audio was omitted by model

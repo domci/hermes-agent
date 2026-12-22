@@ -24,7 +24,7 @@ _CODEX = "https://chatgpt.com/backend-api/codex"
     ("future-model", "openai-api", "https://api.openai.com/v1", False),
     ("gpt-5.2", "openai-codex", _CODEX, True),
     ("gpt-5.2", "openai-api", "https://api.openai.com/v1", False),
-    ("gpt-6.2-sol", "openai-codex", _CODEX, True),
+    ("gpt-6.1-sol", "openai-codex", _CODEX, True),
     ("gpt-6-luna", "openai-codex", _CODEX, True),
     (None, "openai-codex", _CODEX, False),
     ("  ", "openai-codex", _CODEX, False),

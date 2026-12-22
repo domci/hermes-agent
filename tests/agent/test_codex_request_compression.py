@@ -56,7 +56,7 @@ def _post_against(answers, payload, *, async_mode=False):
 @pytest.mark.parametrize("async_mode", [False, True], ids=["sync", "async"])
 def test_official_codex_body_is_zstd_and_lossless_by_default(async_mode):
     zstd = pytest.importorskip("compression.zstd")
-    payload = {"model": "gpt-6.2-sol", "input": [{"role": "user", "content": "hi " * 500}]}
+    payload = {"model": "gpt-6.1-sol", "input": [{"role": "user", "content": "hi " * 500}]}
     response, seen = _post_against([(200, {"ok": True})], payload, async_mode=async_mode)
     assert response.status_code == 200
     (encoding, body, _), = seen
@@ -68,7 +68,7 @@ def test_official_codex_body_is_zstd_and_lossless_by_default(async_mode):
 def test_bare_400_on_zstd_body_is_resent_once_as_plain_json(async_mode):
     """The backend rejects some valid zstd frames with a bare 400 and accepts the same JSON (#148898)."""
     pytest.importorskip("compression.zstd")
-    payload = {"model": "gpt-6.2-sol", "input": "x" * 131073}
+    payload = {"model": "gpt-6.1-sol", "input": "x" * 131073}
     response, seen = _post_against([(400, BARE_400), (200, {"ok": True})], payload, async_mode=async_mode)
     zstd = pytest.importorskip("compression.zstd")
     assert response.status_code == 200

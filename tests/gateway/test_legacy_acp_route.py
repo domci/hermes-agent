@@ -71,7 +71,7 @@ async def test_adopted_legacy_tui_session_keeps_saved_route_and_runtime_settings
     actor = SessionActor('uid:1000', str(tmp_path), frozenset({'session:read', 'session:create'}), 'native')
     bind_native_transport(authority, actor, {'provider': 'local', 'profile_id': str(tmp_path),
                                              'instance_id': 'fixture'})
-    seed_session(authority.persistence, 'old-tui-session', 'tui', model='gpt-6.2-sol-900k', model_config={
+    seed_session(authority.persistence, 'old-tui-session', 'tui', model='gpt-6.1-sol-900k', model_config={
         'provider': 'openai-codex', 'base_url': 'https://chatgpt.com/backend-api/codex',
         'api_mode': 'codex_responses', 'reasoning_config': {'enabled': True, 'effort': 'xhigh'},
         'service_tier': 'priority'})
@@ -79,7 +79,7 @@ async def test_adopted_legacy_tui_session_keeps_saved_route_and_runtime_settings
         resolve_local_target(authority, actor, 'old-tui-session')
         policy = authority.persistence.bindings.receipt('old-tui-session').policy
         config = json.loads(policy['config_json'])
-        assert policy['source'] == 'tui' and policy['model'] == 'gpt-6.2-sol-900k'
+        assert policy['source'] == 'tui' and policy['model'] == 'gpt-6.1-sol-900k'
         assert config['model'] == {
             'default': 'profile-model', 'provider': 'openai-codex',
             'base_url': 'https://chatgpt.com/backend-api/codex', 'api_mode': 'codex_responses'}

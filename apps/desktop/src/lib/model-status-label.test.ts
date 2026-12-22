@@ -132,7 +132,7 @@ describe('model-status-label', () => {
       })
     ).toBe('Opus 4.8 · Fast')
     expect(
-      formatModelPillLabel('openai/gpt-6.2-sol', {
+      formatModelPillLabel('openai/gpt-6.1-sol', {
         fastMode: true,
         serviceTier: 'ultrafast',
         supportsFast: true,
